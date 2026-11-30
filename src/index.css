@@ -2144,12 +2144,10 @@ main.fullpage-viewport {
   .fullpage-page .blend-arch {
     height: 100px;
   }
-  .fullpage-page .tea-arch .artwork,
-  .fullpage-page .blend-arch .artwork {
+  .fullpage-page .tea-arch .artwork {
     transform: scale(0.72);
   }
-  .fullpage-page .tea-card:hover .artwork,
-  .fullpage-page .blend-card:hover .artwork {
+  .fullpage-page .tea-card:hover .artwork {
     transform: scale(0.74);
   }
   .fullpage-page .tea-card-copy {
