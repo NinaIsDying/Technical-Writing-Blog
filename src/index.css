@@ -1786,6 +1786,54 @@ main.fullpage-viewport {
     transform: scale(0.78);
   }
 }
+@media (min-width: 701px) and (max-height: 960px) {
+  .fullpage-page .quiz-section {
+    box-sizing: border-box;
+    gap: clamp(20px, 3vw, 40px);
+    padding: 18px clamp(24px, 4vw, 36px);
+  }
+  .fullpage-page .quiz-card {
+    box-sizing: border-box;
+    height: min(634px, calc(100dvh - 178px));
+    min-height: 0;
+    padding: 20px 28px;
+  }
+  .fullpage-page fieldset {
+    margin-top: 14px;
+  }
+  .fullpage-page legend {
+    font-size: 2.2rem;
+  }
+  .fullpage-page legend .eyebrow {
+    margin-bottom: 12px;
+  }
+  .fullpage-page .options {
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .fullpage-page .option {
+    min-height: 44px;
+    padding: 7px 16px;
+  }
+  .fullpage-page .quiz-result {
+    min-height: 0;
+  }
+  .fullpage-page .quiz-result-art {
+    width: 150px;
+    height: 150px;
+  }
+  .fullpage-page .quiz-result h3 {
+    margin: 10px 0;
+    font-size: 3.5rem;
+  }
+  .fullpage-page .quiz-result p {
+    margin-bottom: 12px;
+    font-size: 1rem;
+  }
+  .fullpage-page .quiz-result .option {
+    margin-top: 10px;
+  }
+}
 @media (max-width: 700px) {
   .fullpage-page {
     padding: calc(var(--header-clearance) + 8px) 16px 12px;
