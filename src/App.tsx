@@ -11,7 +11,6 @@ const teaTypes: {
   taste: string;
   use: string;
   kind: "tea" | "herbal";
-  caffeine: string;
   caffeineScore: number;
   photo: string;
   brew: string;
@@ -24,7 +23,6 @@ const teaTypes: {
     taste: "Fresh, grassy, lightly sweet",
     use: "A fresh cup for focused afternoons",
     kind: "tea",
-    caffeine: "Moderate",
     caffeineScore: 3,
     photo: "green.png",
     brew: "75–80°C  ·  2–3 min",
@@ -42,7 +40,6 @@ const teaTypes: {
     taste: "Bold, malty, rich",
     use: "A strong morning start",
     kind: "tea",
-    caffeine: "High",
     caffeineScore: 4,
     photo: "black.png",
     brew: "95–100°C  ·  3–5 min",
@@ -59,7 +56,6 @@ const teaTypes: {
     taste: "Floral to roasted, smooth",
     use: "A flexible all-day cup",
     kind: "tea",
-    caffeine: "Moderate",
     caffeineScore: 3,
     photo: "oolong.png",
     brew: "85–95°C  ·  3–5 min",
@@ -76,7 +72,6 @@ const teaTypes: {
     taste: "Delicate, light, subtly sweet",
     use: "A gentle afternoon",
     kind: "tea",
-    caffeine: "Low to moderate",
     caffeineScore: 2,
     photo: "white.png",
     brew: "75–85°C  ·  2–4 min",
@@ -94,7 +89,6 @@ const teaTypes: {
     taste: "Rich, creamy, vegetal",
     use: "Calm, lasting energy",
     kind: "tea",
-    caffeine: "High",
     caffeineScore: 4,
     photo: "matcha.png",
     brew: "70–80°C  ·  Whisk 30 sec",
@@ -110,7 +104,6 @@ const teaTypes: {
     taste: "Earthy, deep, mellow",
     use: "An earthy cup for slow afternoons",
     kind: "tea",
-    caffeine: "Moderate",
     caffeineScore: 3,
     photo: "pu-erh.png",
     brew: "95–100°C  ·  3–5 min",
@@ -128,7 +121,6 @@ const teaTypes: {
     taste: "Soft, floral, honeyed",
     use: "Evening wind-down",
     kind: "herbal",
-    caffeine: "Caffeine-free",
     caffeineScore: 0,
     photo: "chamomile.png",
     brew: "95–100°C  ·  5–7 min",
@@ -146,7 +138,6 @@ const teaTypes: {
     taste: "Sweet, nutty, warm",
     use: "Cozy, caffeine-free evenings",
     kind: "herbal",
-    caffeine: "Caffeine-free",
     caffeineScore: 0,
     photo: "rooibos.png",
     brew: "95–100°C  ·  5–7 min",
@@ -982,7 +973,7 @@ export default function App() {
                           <div
                             className="caffeine-scale"
                             role="img"
-                            aria-label={`Approximate caffeine level: ${tea.caffeineScore} out of 5, ${tea.caffeine}; the amount varies by leaf and brew.`}
+                            aria-label={`Approximate caffeine level: ${tea.caffeineScore} of 5 leaves; actual caffeine varies by leaf and brew.`}
                           >
                             <span className="caffeine-leaves" aria-hidden="true">
                               {Array.from({ length: 5 }, (_, leafIndex) => (
@@ -1003,9 +994,7 @@ export default function App() {
                                 </svg>
                               ))}
                             </span>
-                            <strong aria-hidden="true">{tea.caffeineScore}/5</strong>
                           </div>
-                          <small className="caffeine-label">{tea.caffeine}</small>
                         </div>
                         <div>
                           <span>BREW GUIDE</span>
