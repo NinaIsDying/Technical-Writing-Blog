@@ -1536,11 +1536,16 @@ footer p {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: 160ms !important;
+    animation-duration: 160ms !important;
+    animation-delay: 0ms !important;
   }
   .carousel-track {
     scroll-behavior: auto;
+  }
+  .motion-enter[data-motion="section"],
+  .motion-enter[data-motion="card"] {
+    animation-name: reduced-motion-fade;
   }
 }
 
@@ -2053,7 +2058,7 @@ main.fullpage-viewport {
 }
 @media (prefers-reduced-motion: reduce) {
   .fullpage-track {
-    transition-duration: 0.01ms;
+    transition-duration: 160ms;
   }
 }
 @media (max-height: 700px) {
@@ -2248,6 +2253,14 @@ nav a::after,
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes reduced-motion-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 .motion-enter[data-motion="section"] {

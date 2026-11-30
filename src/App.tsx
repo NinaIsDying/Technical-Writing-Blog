@@ -615,8 +615,7 @@ export default function App() {
   const transitionTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const revealTargets = document.querySelectorAll<HTMLElement>("[data-motion]");
     const useCssReveal = (target: HTMLElement) => {
       target.classList.add("motion-enter");
@@ -643,18 +642,20 @@ export default function App() {
             return;
           }
           const animation = target.animate(
-            isCard
-              ? [
-                  { opacity: 0, transform: "translate3d(0, 20px, 0) scale(0.985)" },
-                  { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-                ]
-              : [
-                  { opacity: 0, transform: "translate3d(0, 16px, 0)" },
-                  { opacity: 1, transform: "translate3d(0, 0, 0)" },
-                ],
+            prefersReducedMotion
+              ? [{ opacity: 0 }, { opacity: 1 }]
+              : isCard
+                ? [
+                    { opacity: 0, transform: "translate3d(0, 20px, 0) scale(0.985)" },
+                    { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+                  ]
+                : [
+                    { opacity: 0, transform: "translate3d(0, 16px, 0)" },
+                    { opacity: 1, transform: "translate3d(0, 0, 0)" },
+                  ],
             {
-              duration: isCard ? 520 : 620,
-              delay: isCard ? (siblingIndex % 4) * 55 : 0,
+              duration: prefersReducedMotion ? 160 : isCard ? 520 : 620,
+              delay: prefersReducedMotion || !isCard ? 0 : (siblingIndex % 4) * 55,
               easing: "cubic-bezier(0.65, 0, 0.35, 1)",
               fill: "both",
             },
@@ -725,7 +726,7 @@ export default function App() {
         transitioningRef.current = false;
         transitionTimerRef.current = null;
       },
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 850,
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 850,
     );
   };
 
