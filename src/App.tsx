@@ -13,6 +13,7 @@ const teaTypes: {
   kind: "tea" | "herbal";
   caffeine: string;
   caffeineScore: number;
+  photo: string;
   brew: string;
   process: string;
   color: string;
@@ -25,6 +26,7 @@ const teaTypes: {
     kind: "tea",
     caffeine: "Moderate",
     caffeineScore: 3,
+    photo: "green.png",
     brew: "75–80°C  ·  2–3 min",
     process: "Heated after picking to limit oxidation and preserve its fresh character.",
     color: "#c9d4b8",
@@ -42,6 +44,7 @@ const teaTypes: {
     kind: "tea",
     caffeine: "High",
     caffeineScore: 4,
+    photo: "black.png",
     brew: "95–100°C  ·  3–5 min",
     process: "Fully oxidized leaves develop a deep color and bold, malty flavor.",
     color: "#f2c7b8",
@@ -58,6 +61,7 @@ const teaTypes: {
     kind: "tea",
     caffeine: "Moderate",
     caffeineScore: 3,
+    photo: "oolong.png",
     brew: "85–95°C  ·  3–5 min",
     process: "Partially oxidized leaves range from floral and light to rich and roasted.",
     color: "#fcd8a2",
@@ -74,6 +78,7 @@ const teaTypes: {
     kind: "tea",
     caffeine: "Low to moderate",
     caffeineScore: 2,
+    photo: "white.png",
     brew: "75–85°C  ·  2–4 min",
     process: "Young buds and leaves are withered and dried for a delicate cup.",
     color: "#e4d3c2",
@@ -91,6 +96,7 @@ const teaTypes: {
     kind: "tea",
     caffeine: "High",
     caffeineScore: 4,
+    photo: "matcha.png",
     brew: "70–80°C  ·  Whisk 30 sec",
     process: "Shade-grown green tea is ground into a fine powder; the whole leaf is consumed.",
     color: "#c9d4b8",
@@ -106,6 +112,7 @@ const teaTypes: {
     kind: "tea",
     caffeine: "Moderate",
     caffeineScore: 3,
+    photo: "pu-erh.png",
     brew: "95–100°C  ·  3–5 min",
     process: "A post-fermented tea from Yunnan, traditionally sold as raw or ripe styles.",
     color: "#f2c7b8",
@@ -123,6 +130,7 @@ const teaTypes: {
     kind: "herbal",
     caffeine: "Caffeine-free",
     caffeineScore: 0,
+    photo: "chamomile.png",
     brew: "95–100°C  ·  5–7 min",
     process: "A caffeine-free herbal infusion made from chamomile flowers.",
     color: "#fcd8a2",
@@ -140,6 +148,7 @@ const teaTypes: {
     kind: "herbal",
     caffeine: "Caffeine-free",
     caffeineScore: 0,
+    photo: "rooibos.png",
     brew: "95–100°C  ·  5–7 min",
     process: "A naturally caffeine-free infusion made from South African rooibos.",
     color: "#f2c7b8",
@@ -587,9 +596,6 @@ function PageProgress({
               aria-current={index === activePage ? "step" : undefined}
               onClick={() => onNavigate(index)}
             >
-              <span className="progress-name" aria-hidden="true">
-                {label}
-              </span>
               <span className="progress-marker" aria-hidden="true" />
             </button>
           </li>
@@ -603,6 +609,7 @@ export default function App() {
   const trackRef = useRef<HTMLDivElement>(null);
   const activePageRef = useRef(0);
   const [activePage, setActivePage] = useState(0);
+  const [showTeaPhotos, setShowTeaPhotos] = useState(false);
   const transitioningRef = useRef(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const transitionTimerRef = useRef<number | null>(null);
@@ -925,17 +932,36 @@ export default function App() {
             <section id="types" className="content" data-motion="section">
               <p className="eyebrow">02 / GET TO KNOW YOUR LEAVES</p>
               <h2>Meet the tea types</h2>
-              <p className="section-deck">
-                Caffeine varies by leaf and brew; the five-leaf scale is a rough guide, not a
-                measured amount (Mayo Clinic Staff, n.d.).
-              </p>
+              <div className="tea-view-controls">
+                <p className="section-deck">
+                  Caffeine varies by leaf and brew; the five-leaf scale is a rough guide, not a
+                  measured amount (Mayo Clinic Staff, n.d.).
+                </p>
+                <button
+                  className="tea-photo-toggle"
+                  type="button"
+                  aria-pressed={showTeaPhotos}
+                  onClick={() => setShowTeaPhotos((visible) => !visible)}
+                >
+                  {showTeaPhotos ? "Show illustrations" : "Show real teas"}
+                </button>
+              </div>
               <CardsCarousel
                 label="Tea types"
                 className="tea-grid"
                 items={teaTypes.map((tea, index) => (
                   <article className="tea-card" key={tea.name}>
-                    <div className="tea-arch" style={{ background: tea.color }}>
+                    <div
+                      className={`tea-arch${showTeaPhotos ? " is-photo" : ""}`}
+                      style={{ background: tea.color }}
+                    >
                       <Artwork items={tea.art} />
+                      <img
+                        className="tea-photo"
+                        src={`${A}${tea.photo}`}
+                        alt=""
+                        aria-hidden="true"
+                      />
                     </div>
                     <div className="tea-card-copy">
                       <span className="tea-kind">
@@ -1004,7 +1030,10 @@ export default function App() {
                 label="Tea blends"
                 className="blend-grid"
                 items={blends.map((blend, index) => (
-                  <article className="blend-card" key={blend.name}>
+                  <article
+                    className={`blend-card${blend.name === "Cozy Cloud" ? " blend-card--cozy" : ""}`}
+                    key={blend.name}
+                  >
                     <div className="blend-arch" style={{ background: blend.color }}>
                       <Artwork items={blend.art} />
                     </div>
