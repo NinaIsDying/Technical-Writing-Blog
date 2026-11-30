@@ -810,11 +810,11 @@ export default function App() {
                 Take the 1-minute quiz
               </button>
             </section>
-            <img className="hero-rule" src={`${A}hero-divider.svg`} alt="" aria-hidden="true" />
           </div>
 
           <div className="fullpage-page" aria-hidden="true" inert>
             <section id="about" className="intro content" data-motion="section">
+              <img className="intro-rule" src={`${A}hero-divider.svg`} alt="" aria-hidden="true" />
               <p className="eyebrow">A LITTLE LEAF, A DAILY RITUAL</p>
               <h2>A cup that fits your day.</h2>
               <div className="intro-columns">
