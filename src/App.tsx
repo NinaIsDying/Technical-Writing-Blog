@@ -4,8 +4,6 @@ const A = `${import.meta.env.BASE_URL}assets/`;
 const fullPageIds = ["top", "about", "quiz", "types", "blends", "closing", "sources"] as const;
 type FullPageId = (typeof fullPageIds)[number];
 
-type ArtItem = [string, string];
-
 const teaTypes: {
   name: string;
   taste: string;
@@ -16,7 +14,7 @@ const teaTypes: {
   brew: string;
   process: string;
   color: string;
-  art: ArtItem[];
+  illustration: string;
 }[] = [
   {
     name: "Green tea",
@@ -28,12 +26,7 @@ const teaTypes: {
     brew: "75–80°C  ·  2–3 min",
     process: "Heated after picking to limit oxidation and preserve its fresh character.",
     color: "#c9d4b8",
-    art: [
-      ["green-tea-stem.svg", "stem"],
-      ["green-tea-leaf-left.svg", "leaf-left"],
-      ["green-tea-leaf-right.svg", "leaf-right"],
-      ["green-tea-bud.svg", "bud"],
-    ],
+    illustration: "Green Tea-type.png",
   },
   {
     name: "Black tea",
@@ -45,11 +38,7 @@ const teaTypes: {
     brew: "95–100°C  ·  3–5 min",
     process: "Fully oxidized leaves develop a deep color and bold, malty flavor.",
     color: "#f2c7b8",
-    art: [
-      ["black-tea-leaf-left.svg", "black-left"],
-      ["black-tea-leaf-right.svg", "black-right"],
-      ["black-tea-leaf-front.svg", "black-front"],
-    ],
+    illustration: "Black Tea-type.png",
   },
   {
     name: "Oolong tea",
@@ -61,11 +50,7 @@ const teaTypes: {
     brew: "85–95°C  ·  3–5 min",
     process: "Partially oxidized leaves range from floral and light to rich and roasted.",
     color: "#fcd8a2",
-    art: [
-      ["oolong-tea-leaf-left.svg", "oolong-left"],
-      ["oolong-tea-leaf-right.svg", "oolong-right"],
-      ["oolong-tea-leaf-low.svg", "oolong-low"],
-    ],
+    illustration: "Oolong-type.png",
   },
   {
     name: "White tea",
@@ -77,12 +62,7 @@ const teaTypes: {
     brew: "75–85°C  ·  2–4 min",
     process: "Young buds and leaves are withered and dried for a delicate cup.",
     color: "#e4d3c2",
-    art: [
-      ["white-tea-twig.svg", "white-twig"],
-      ["white-tea-up.svg", "white-up"],
-      ["white-tea-right.svg", "white-right"],
-      ["white-tea-leaf.svg", "white-leaf"],
-    ],
+    illustration: "White Tea-type.png",
   },
   {
     name: "Matcha",
@@ -94,10 +74,7 @@ const teaTypes: {
     brew: "70–80°C  ·  Whisk 30 sec",
     process: "Shade-grown green tea is ground into a fine powder; the whole leaf is consumed.",
     color: "#c9d4b8",
-    art: [
-      ["matcha-mound.svg", "matcha-mound"],
-      ["matcha-grain.svg", "matcha-grain"],
-    ],
+    illustration: "Matcha-type.png",
   },
   {
     name: "Pu-erh tea",
@@ -109,12 +86,7 @@ const teaTypes: {
     brew: "95–100°C  ·  3–5 min",
     process: "A post-fermented tea from Yunnan, traditionally sold as raw or ripe styles.",
     color: "#f2c7b8",
-    art: [
-      ["puerh-tea-left.svg", "puerh-left"],
-      ["puerh-tea-right.svg", "puerh-right"],
-      ["puerh-tea-low.svg", "puerh-low"],
-      ["puerh-tea-bit.svg", "puerh-bit"],
-    ],
+    illustration: "Pu-erh-type.png",
   },
   {
     name: "Chamomile",
@@ -126,12 +98,7 @@ const teaTypes: {
     brew: "95–100°C  ·  5–7 min",
     process: "A caffeine-free herbal infusion made from chamomile flowers.",
     color: "#fcd8a2",
-    art: [
-      ["chamomile-stem.svg", "cham-stem"],
-      ["chamomile-leaf.svg", "cham-leaf"],
-      ["chamomile-main.svg", "cham-main"],
-      ["chamomile-side.svg", "cham-side"],
-    ],
+    illustration: "Chamomile-type.png",
   },
   {
     name: "Rooibos",
@@ -143,10 +110,7 @@ const teaTypes: {
     brew: "95–100°C  ·  5–7 min",
     process: "A naturally caffeine-free infusion made from South African rooibos.",
     color: "#f2c7b8",
-    art: [
-      ["rooibos-main.svg", "rooibos-main"],
-      ["rooibos-loose.svg", "rooibos-loose"],
-    ],
+    illustration: "Rooibos-type.png",
   },
 ];
 
@@ -156,7 +120,7 @@ const blends: {
   description: string;
   method: string;
   color: string;
-  art: ArtItem[];
+  image: string;
 }[] = [
   {
     name: "Sunrise Starter",
@@ -164,13 +128,7 @@ const blends: {
     description: "Busy mornings that need a warm push.",
     method: "Steep at 95–100°C for 3–5 minutes.",
     color: "#f2c7b8",
-    art: [
-      ["sunrise-steam.svg", "blend-steam"],
-      ["sunrise-cup-handle.svg", "blend-handle"],
-      ["sunrise-cup.svg", "blend-cup"],
-      ["sunrise-orange.svg", "blend-left"],
-      ["sunrise-cinnamon.svg", "blend-right"],
-    ],
+    image: "Sunrise Starter.png",
   },
   {
     name: "Study Session",
@@ -178,12 +136,7 @@ const blends: {
     description: "Long study blocks with calm focus.",
     method: "Steep green tea at 75–80°C or oolong at 85–95°C; add mint to taste.",
     color: "#c9d4b8",
-    art: [
-      ["study-steam.svg", "blend-steam"],
-      ["study-cup-handle.svg", "blend-handle"],
-      ["study-cup.svg", "blend-cup"],
-      ["study-mint.svg", "blend-right"],
-    ],
+    image: "Study Session.png",
   },
   {
     name: "Cozy Cloud",
@@ -191,15 +144,7 @@ const blends: {
     description: "Caffeine-free and soothing at night.",
     method: "Steep at 95–100°C for 5–7 minutes; sweeten with honey.",
     color: "#fcd8a2",
-    art: [
-      ["cozy-steam.svg", "blend-steam"],
-      ["cozy-cup-handle.svg", "blend-handle"],
-      ["cozy-cup.svg", "blend-cup"],
-      ["cozy-right.svg", "blend-right"],
-      ["cozy-left.svg", "blend-left"],
-      ["cozy-flower.svg", "blend-flower"],
-      ["cozy-drop.svg", "blend-drop"],
-    ],
+    image: "Cozy cloud.png",
   },
   {
     name: "Mint & Ginger",
@@ -207,13 +152,7 @@ const blends: {
     description: "A bright, caffeine-free herbal cup with a citrus lift.",
     method: "Steep at 95–100°C for 5–7 minutes.",
     color: "#e4d3c2",
-    art: [
-      ["digest-teapot.svg", "teapot"],
-      ["digest-leaf.svg", "blend-left"],
-      ["digest-lemon.svg", "digest-lemon"],
-      ["digest-glass-back.svg", "digest-back"],
-      ["digest-glass-front.svg", "digest-front"],
-    ],
+    image: "Mint & Ginger.png",
   },
   {
     name: "Warm Spice",
@@ -221,16 +160,7 @@ const blends: {
     description: "A chai-style cup for rainy days.",
     method: "Simmer spices briefly; steep black tea for 3–5 minutes or rooibos for 5–7.",
     color: "#fcd8a2",
-    art: [
-      ["spice-steam.svg", "blend-steam"],
-      ["spice-cup-handle.svg", "blend-handle"],
-      ["spice-cup.svg", "blend-cup"],
-      ["spice-cinnamon-left.svg", "spice-left"],
-      ["spice-cinnamon-right.svg", "spice-left2"],
-      ["spice-ginger.svg", "spice-ginger"],
-      ["spice-cardamom-one.svg", "spice-card1"],
-      ["spice-cardamom-two.svg", "spice-card2"],
-    ],
+    image: "Warm Spice.png",
   },
   {
     name: "Matcha Calm",
@@ -238,11 +168,7 @@ const blends: {
     description: "A smooth latte for a calm afternoon.",
     method: "Whisk matcha with 70–80°C water, then add warm oat milk.",
     color: "#c9d4b8",
-    art: [
-      ["matcha-whisk.svg", "whisk"],
-      ["matcha-bowl.svg", "bowl"],
-      ["matcha-latte-drop.svg", "blend-drop"],
-    ],
+    image: "Matcha Calm.png",
   },
 ];
 
@@ -287,12 +213,10 @@ const matchByAnswer = [
   ["Black tea", "Matcha", "Chamomile", "Oolong tea"],
 ];
 
-function Artwork({ items }: { items: ArtItem[] }) {
+function Artwork({ image }: { image: string }) {
   return (
     <div className="artwork" aria-hidden="true">
-      {items.map(([file, slot]) => (
-        <img key={file} className={slot} src={`${A}${file}`} alt="" />
-      ))}
+      <img className="artwork-image" src={`${A}${image}`} alt="" />
     </div>
   );
 }
@@ -449,7 +373,7 @@ function Quiz() {
             <p className="eyebrow">YOUR TEA MATCH</p>
             {resultTea && (
               <div className="quiz-result-art" style={{ background: resultTea.color }}>
-                <Artwork items={resultTea.art} />
+                <Artwork image={resultTea.illustration} />
               </div>
             )}
             <h3>{result}</h3>
@@ -943,7 +867,7 @@ export default function App() {
                       className={`tea-arch${showTeaPhotos ? " is-photo" : ""}`}
                       style={{ background: tea.color }}
                     >
-                      <Artwork items={tea.art} />
+                      <Artwork image={tea.illustration} />
                       <img
                         className="tea-photo"
                         src={`${A}${tea.photo}`}
@@ -1021,7 +945,7 @@ export default function App() {
                     key={blend.name}
                   >
                     <div className="blend-arch" style={{ background: blend.color }}>
-                      <Artwork items={blend.art} />
+                      <Artwork image={blend.image} />
                     </div>
                     <div className="blend-card-copy">
                       <span className="blend-index">
