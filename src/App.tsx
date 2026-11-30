@@ -925,10 +925,6 @@ export default function App() {
               <p className="eyebrow">02 / GET TO KNOW YOUR LEAVES</p>
               <h2>Meet the tea types</h2>
               <div className="tea-view-controls">
-                <p className="section-deck">
-                  Caffeine varies by leaf and brew; the five-leaf scale is a rough guide, not a
-                  measured amount (Mayo Clinic Staff, n.d.).
-                </p>
                 <button
                   className="tea-photo-toggle"
                   type="button"
@@ -1066,7 +1062,6 @@ export default function App() {
             <div className="final-page">
               <section id="sources" className="sources content" data-motion="section">
                 <h2>References</h2>
-                <p className="reference-style">APA 7th edition</p>
                 <ol className="references">
                   <li>
                     Harvard T.H. Chan School of Public Health. (n.d.). <em>Tea</em>. The Nutrition
@@ -1092,11 +1087,6 @@ export default function App() {
                   Brew temperatures and times are general starting points. Check your tea’s package
                   for exact directions.
                 </p>
-                <small>
-                  Illustrations adapted from the supplied reference. The color palette is inspired
-                  by “making a hot chocolate” by erinjayee, and the layout by a ceramics-shop
-                  mockup.
-                </small>
               </section>
 
               <footer id="footer" className="panel-wrap" data-motion="section">
